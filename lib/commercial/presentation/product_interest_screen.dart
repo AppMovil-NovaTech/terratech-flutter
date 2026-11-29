@@ -368,7 +368,7 @@ class _ProductInterestScreenState extends State<ProductInterestScreen> {
                     ),
                     const SizedBox(height: 10),
                     const Text(
-                      'La comprobación de inactividad es manual. El backend aún no dispone de una tarea periódica automática.',
+                      'El backend revisa la inactividad automáticamente cada 24 horas. Usa este botón para comprobarla ahora.',
                     ),
                   ],
                 ],

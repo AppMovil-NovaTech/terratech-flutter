@@ -133,6 +133,7 @@ void main() {
           'averageRating': 4.8,
           'reviewCount': 12,
           'farmerProfileId': 3,
+          'ownerUserId': 42,
           'farmerName': 'Fundo Santa Rosa Chanchamayo',
           'imageUrl': 'https://example.com/cafe.jpg',
         });
@@ -179,6 +180,7 @@ void main() {
         expect(capturedArgs, isNotNull);
         expect(capturedArgs!.productId, equals(7));
         expect(capturedArgs!.targetProfileId, equals(3));
+        expect(capturedArgs!.productOwnerUserId, equals(42));
         expect(capturedArgs!.currentUserId, equals(MockAuthSession.testUserId));
         expect(
           capturedArgs!.productName,

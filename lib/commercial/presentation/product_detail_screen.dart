@@ -105,6 +105,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         targetProfileId: product.farmerProfileId,
         currentUserId: currentUserId,
         productName: product.name,
+        productOwnerUserId: product.ownerUserId,
       ),
     );
   }
