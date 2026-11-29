@@ -26,6 +26,7 @@ class ProductModel extends Product {
     super.unitType = 'kg',
     super.availableStock = 0,
     super.farmerProfileId = 1,
+    super.ownerUserId,
     super.farmerPhone,
     super.farmerBio,
   });
@@ -84,7 +85,11 @@ class ProductModel extends Product {
         ? (json['farmerName'] as String).trim()
         : 'Cooperativa Agrícola Valle Andino';
     final farmerProfileId =
-        _parseInt(json['farmerProfileId'] ?? json['profileId']) ?? 1;
+        _parseInt(
+          json['farmerProfileId'] ?? json['ownerProfileId'] ?? json['profileId'],
+        ) ??
+        1;
+    final ownerUserId = _parseInt(json['ownerUserId']);
     final farmerPhone =
         (json['farmerPhone'] ?? json['contactPhone']) as String? ??
         '+51 984 512 309';
@@ -146,6 +151,7 @@ class ProductModel extends Product {
       availableStock: availableStock,
       farmerName: farmerName,
       farmerProfileId: farmerProfileId,
+      ownerUserId: ownerUserId,
       farmerPhone: farmerPhone,
       farmerBio: farmerBio,
       cultivationPractices: List<String>.unmodifiable(parsedPractices),
@@ -170,6 +176,7 @@ class ProductModel extends Product {
       availableStock: entity.availableStock,
       farmerName: entity.farmerName,
       farmerProfileId: entity.farmerProfileId,
+      ownerUserId: entity.ownerUserId,
       farmerPhone: entity.farmerPhone,
       farmerBio: entity.farmerBio,
       cultivationPractices: entity.cultivationPractices,
@@ -196,6 +203,7 @@ class ProductModel extends Product {
       'availableStock': availableStock,
       'farmerName': farmerName,
       'farmerProfileId': farmerProfileId,
+      if (ownerUserId != null) 'ownerUserId': ownerUserId,
       if (farmerPhone != null) 'farmerPhone': farmerPhone,
       if (farmerBio != null) 'farmerBio': farmerBio,
       'cultivationPractices': cultivationPractices,
@@ -220,6 +228,7 @@ class ProductModel extends Product {
     int? availableStock,
     String? farmerName,
     int? farmerProfileId,
+    int? ownerUserId,
     String? farmerPhone,
     String? farmerBio,
     List<String>? cultivationPractices,
@@ -240,6 +249,7 @@ class ProductModel extends Product {
       availableStock: availableStock ?? this.availableStock,
       farmerName: farmerName ?? this.farmerName,
       farmerProfileId: farmerProfileId ?? this.farmerProfileId,
+      ownerUserId: ownerUserId ?? this.ownerUserId,
       farmerPhone: farmerPhone ?? this.farmerPhone,
       farmerBio: farmerBio ?? this.farmerBio,
       cultivationPractices: cultivationPractices ?? this.cultivationPractices,

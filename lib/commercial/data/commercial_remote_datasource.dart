@@ -348,7 +348,9 @@ class CommercialRemoteDataSourceImpl implements CommercialRemoteDataSource {
         ? context.fields.where((f) => _asInt(f['id']) == fieldId).firstOrNull
         : null;
 
+    // The backend owner wins: other producers' inventories are not visible here.
     final profileId =
+        _asInt(rawProductJson['ownerProfileId']) ??
         _asInt(inventory?['profileId']) ??
         _asInt(field?['profileId']) ??
         _asInt(context.myProfile?['id']) ??

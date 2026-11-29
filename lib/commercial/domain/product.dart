@@ -22,6 +22,7 @@ class Product extends Equatable {
     this.unitType = 'kg',
     this.availableStock = 0,
     this.farmerProfileId = 1,
+    this.ownerUserId,
     this.farmerPhone,
     this.farmerBio,
   });
@@ -68,6 +69,10 @@ class Product extends Equatable {
   /// Backend profile ID of the farmer for direct contact notifications.
   final int farmerProfileId;
 
+  /// Backend user ID of the producer who owns the product (`ownerUserId`);
+  /// null for catalog products without inventory. Used to block self-reviews.
+  final int? ownerUserId;
+
   /// Direct phone number of the farmer or cooperative.
   final String? farmerPhone;
 
@@ -96,6 +101,7 @@ class Product extends Equatable {
     availableStock,
     farmerName,
     farmerProfileId,
+    ownerUserId,
     farmerPhone,
     farmerBio,
     cultivationPractices,
