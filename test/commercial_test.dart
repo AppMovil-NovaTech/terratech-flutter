@@ -223,6 +223,31 @@ void main() {
         expect(traceRoundTrip.originRegion, equals('Cusco'));
       },
     );
+
+    test('ProductModel reads the backend owner fields from ProductResource', () {
+      final model = ProductModel.fromJson(const <String, dynamic>{
+        'id': 5,
+        'name': 'Quinua Blanca',
+        'description': 'Quinua de Puno',
+        'price': 12.5,
+        'type': 'SEEDS',
+        'imageUrl': '',
+        'ownerUserId': 42,
+        'ownerProfileId': 9,
+      });
+
+      expect(model.ownerUserId, equals(42));
+      expect(model.farmerProfileId, equals(9));
+      expect(ProductModel.fromJson(model.toJson()).ownerUserId, equals(42));
+
+      final catalogOnly = ProductModel.fromJson(const <String, dynamic>{
+        'id': 6,
+        'name': 'Producto de catálogo',
+        'price': 1,
+        'ownerUserId': null,
+      });
+      expect(catalogOnly.ownerUserId, isNull);
+    });
   });
 
   group('US39 - CatalogBloc State Management', () {
